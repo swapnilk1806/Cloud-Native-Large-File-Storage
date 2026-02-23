@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Profile - Cloud File Storage</title>
+    <link rel="stylesheet" href="/css/profile.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>User Profile</h1>
+            <a href="/home" class="back-btn">← Back to Files</a>
+        </div>
+        <div class="content">
+            <div id="message" class="message" style="display:none;"></div>
+            <div id="error" class="error" style="display:none;"></div>
+            
+            <div class="profile-card">
+                <div class="profile-header">
+                    <img src="{{PROFILE_PIC_URL}}" alt="Profile Picture" class="profile-pic" id="profilePic">
+                    <div>
+                        <h2>{{FULL_NAME}}</h2>
+                        <p>{{EMAIL}}</p>
+                        <p class="username">@{{USERNAME}}</p>
+                    </div>
+                </div>
+                <hr>
+                <div class="profile-field">
+                    <label>Username:</label> 
+                    <span>{{USERNAME}}</span>
+                </div>
+                <div class="profile-field">
+                    <label>Full Name:</label> 
+                    <span>{{FULL_NAME}}</span>
+                </div>
+                <div class="profile-field">
+                    <label>Email:</label> 
+                    <span>{{EMAIL}}</span>
+                </div>
+                <div class="profile-field">
+                    <label>Phone:</label> 
+                    <span>{{PHONE}}</span>
+                </div>
+                <div class="profile-actions">
+                    <a href="/profile/edit" class="btn-small">Edit Profile</a>
+                    <a href="/profile/password" class="btn-small">Change Password</a>
+                </div>
+            </div>
+
+            <div class="upload-card">
+                <h3>Update Profile Picture</h3>
+                <form method="post" action="/profile/picture" enctype="multipart/form-data" id="profilePicForm">
+                    <div class="file-input">
+                        <input type="file" name="file" accept="image/*" id="profilePicInput" required>
+                        <small>Allowed formats: JPG, PNG, GIF. Max size: 5MB</small>
+                    </div>
+                    <button type="submit" class="btn">Upload Picture</button>
+                </form>
+            </div>
+
+            <div class="storage-section">
+                <h3>Storage Usage</h3>
+                <div class="storage-info">
+                    <div class="storage-bar">
+                        <div class="storage-fill" style="width: {{PERCENT}}%;"></div>
+                    </div>
+                    <div class="storage-stats">
+                        <span>Used: {{USED_GB}} GB ({{PERCENT}}%)</span>
+                        <span>Free: {{FREE_GB}} GB</span>
+                    </div>
+                    <div class="storage-limit">
+                        <small>Total Storage: 5 GB</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="account-section">
+                <h3>Account Settings</h3>
+                <div class="account-actions">
+                    <a href="/profile/delete" class="btn-small delete">Delete Account</a>
+                    <a href="/profile/export" class="btn-small">Export Data</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <p>&copy; 2026 Cloud File Storage. All rights reserved.</p>
+        </div>
+    </div>
+    <script src="/js/profile.js"></script>
+</body>
+</html>

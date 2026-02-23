@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Shared File - Cloud File Storage</title>
+    <link rel="stylesheet" href="/css/auth.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .file-preview {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .file-preview img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .file-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .download-btn {
+            background: linear-gradient(135deg,#28a745,#20c997);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40,167,69,0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>☁️ Shared File</h1>
+        <div id="error" class="error" style="display:none;"></div>
+        
+        <div class="file-info">
+            <h2>{{FILE_NAME}}</h2>
+            <p><strong>Size:</strong> {{FILE_SIZE}}</p>
+            <p><strong>Uploaded:</strong> {{UPLOAD_DATE}}</p>
+            <p><strong>Shared by:</strong> {{SHARED_BY}}</p>
+        </div>
+
+        {{#IS_IMAGE}}
+        <div class="file-preview">
+            <img src="{{FILE_URL}}" alt="{{FILE_NAME}}">
+        </div>
+        {{/IS_IMAGE}}
+
+        <div style="text-align: center;">
+            <a href="{{DOWNLOAD_URL}}" class="download-btn">Download File</a>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center;">
+            <p>This file is shared via Cloud File Storage.</p>
+            <a href="/" style="color: #667eea;">Get your own cloud storage →</a>
+        </div>
+    </div>
+    <script>
+        // Auto-hide error messages
+        setTimeout(() => {
+            const errorDiv = document.getElementById('error');
+            if (errorDiv) {
+                errorDiv.style.display = 'none';
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

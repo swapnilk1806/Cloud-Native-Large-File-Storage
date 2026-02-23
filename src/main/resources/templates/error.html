@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Error - Cloud File Storage</title>
+    <link rel="stylesheet" href="/css/auth.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .error-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .error-code {
+            font-size: 72px;
+            font-weight: bold;
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+        .error-message {
+            font-size: 24px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        .error-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .back-btn {
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+        }
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="error-container">
+            <h1>☁️ Cloud File Storage</h1>
+            <div class="error-code">{{ERROR_CODE}}</div>
+            <div class="error-message">{{ERROR_MESSAGE}}</div>
+            
+            {{#ERROR_DETAILS}}
+            <div class="error-details">
+                <h3>Error Details:</h3>
+                <p>{{ERROR_DETAILS}}</p>
+            </div>
+            {{/ERROR_DETAILS}}
+            
+            <div>
+                <a href="/" class="back-btn">Go to Home</a>
+                <a href="javascript:history.back()" class="back-btn">Go Back</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
