@@ -5,7 +5,7 @@ A comprehensive cloud-based file storage application built with Spring Boot, fea
 ## 📸 Screenshots
 
 ### 1. 🔐 Login Page
-![Login](src/main/resources/img/login.png)
+![Login](src/main/resources/img/1.png)
 *Clean and modern login interface with gradient design*
 - Username and password authentication
 - Forgot password support
